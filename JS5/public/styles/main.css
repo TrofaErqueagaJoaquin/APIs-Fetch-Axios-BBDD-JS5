@@ -1,0 +1,587 @@
+/* ============================================================
+   Estilos principales — Sistema de Gestión de Alumnos
+   ============================================================ */
+
+/* ── Tema claro (por defecto) ─────────────────────────────── */
+:root {
+  --color-primario:   #4361ee;
+  --color-secundario: #3f37c9;
+  --color-acento:     #4cc9f0;
+  --color-exito:      #2dc653;
+  --color-peligro:    #e63946;
+  --color-fondo:      #f0f2f5;
+  --color-blanco:     #ffffff;
+  --color-texto:      #212529;
+  --color-gris:       #6c757d;
+  --color-borde:      #dee2e6;
+  --color-fila-hover: rgba(67, 97, 238, 0.05);
+  --color-tabla-borde:#f0f2f5;
+  --sombra-suave:     0 2px 12px rgba(67, 97, 238, 0.10);
+  --sombra-media:     0 6px 24px rgba(67, 97, 238, 0.18);
+  --radio-borde:      14px;
+  --transicion:       all 0.25s ease;
+}
+
+/* ── Tema oscuro ──────────────────────────────────────────── */
+[data-theme="dark"] {
+  --color-primario:   #6c8fff;
+  --color-secundario: #5b50e8;
+  --color-acento:     #4cc9f0;
+  --color-exito:      #34d772;
+  --color-peligro:    #ff5c6a;
+  --color-fondo:      #0d0f1a;
+  --color-blanco:     #161928;
+  --color-texto:      #e8eaf6;
+  --color-gris:       #8e90a6;
+  --color-borde:      #2a2d45;
+  --color-fila-hover: rgba(108, 143, 255, 0.08);
+  --color-tabla-borde:#1e2138;
+  --sombra-suave:     0 2px 12px rgba(0, 0, 0, 0.35);
+  --sombra-media:     0 6px 24px rgba(0, 0, 0, 0.50);
+}
+
+/* Transición global al cambiar de tema */
+*, *::before, *::after {
+  transition: background-color 0.3s ease, color 0.2s ease,
+              border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color:            var(--color-texto);
+  font-family:      'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height:       100vh;
+  display:          flex;
+  flex-direction:   column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ── Overrides Bootstrap para modo oscuro ────────────────── */
+
+/* Texto gris / secundario */
+.text-muted,
+.form-text,
+small,
+.small {
+  color: var(--color-gris) !important;
+}
+
+/* Tarjetas Bootstrap */
+.card {
+  background-color: var(--color-blanco);
+  color:            var(--color-texto);
+  border-color:     var(--color-borde);
+}
+
+/* Input group addon */
+.input-group-text {
+  background-color: var(--color-blanco);
+  color:            var(--color-texto);
+  border-color:     var(--color-borde);
+}
+
+/* Select */
+select.form-control,
+select.form-select {
+  background-color: var(--color-blanco);
+  color:            var(--color-texto);
+  border-color:     var(--color-borde);
+}
+
+/* Placeholder */
+.form-control::placeholder {
+  color:   var(--color-gris);
+  opacity: 1;
+}
+
+/* Table thead texto siempre blanco (ya tiene fondo azul) */
+.table thead th {
+  color: #fff !important;
+}
+
+/* Alertas Bootstrap (success, danger, warning, info) */
+[data-theme="dark"] .alert-success {
+  background-color: rgba(52, 215, 114, 0.12);
+  border-color:     rgba(52, 215, 114, 0.3);
+  color:            #5effa0;
+}
+[data-theme="dark"] .alert-danger {
+  background-color: rgba(255, 92, 106, 0.12);
+  border-color:     rgba(255, 92, 106, 0.3);
+  color:            #ff8a94;
+}
+[data-theme="dark"] .alert-warning {
+  background-color: rgba(255, 193, 7, 0.12);
+  border-color:     rgba(255, 193, 7, 0.3);
+  color:            #ffd44f;
+}
+[data-theme="dark"] .alert-info {
+  background-color: rgba(76, 201, 240, 0.12);
+  border-color:     rgba(76, 201, 240, 0.3);
+  color:            #7dd8f0;
+}
+
+/* Botón outline-primary en modo oscuro */
+[data-theme="dark"] .btn-outline-primary {
+  color:        var(--color-primario);
+  border-color: var(--color-primario);
+}
+[data-theme="dark"] .btn-outline-primary:hover {
+  background-color: var(--color-primario);
+  color:            #fff;
+}
+
+/* Spinner */
+[data-theme="dark"] .spinner-border {
+  color: var(--color-primario) !important;
+}
+
+/* Tarjeta de contenido y estadísticas */
+[data-theme="dark"] .tarjeta-nav,
+[data-theme="dark"] .tarjeta-contenido,
+[data-theme="dark"] .tarjeta-stat {
+  background-color: var(--color-blanco);
+  color:            var(--color-texto);
+}
+
+[data-theme="dark"] .tarjeta-nav p,
+[data-theme="dark"] .tarjeta-stat .etiqueta {
+  color: var(--color-gris) !important;
+}
+
+
+/* ── Barra de navegación ──────────────────────────────────── */
+.navbar {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  box-shadow: var(--sombra-media);
+  padding: 0.85rem 1rem;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size:   1.25rem;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-brand i {
+  font-size: 1.4rem;
+}
+
+.navbar-nav .nav-link {
+  color:         rgba(255, 255, 255, 0.88) !important;
+  font-weight:   500;
+  border-radius: 8px;
+  padding:       0.45rem 0.9rem !important;
+  transition:    var(--transicion);
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color:            var(--color-blanco) !important;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255%2C255%2C255%2C0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ── Hero / Encabezado de sección ────────────────────────── */
+.seccion-hero {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color:      var(--color-blanco);
+  padding:    4rem 1rem 3rem;
+  text-align: center;
+}
+
+.seccion-hero h1 {
+  font-weight: 800;
+  font-size:   clamp(1.8rem, 5vw, 3rem);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  margin-bottom: 1rem;
+}
+
+.seccion-hero p {
+  font-size:   1.1rem;
+  opacity:     0.92;
+  max-width:   600px;
+  margin:      0 auto;
+}
+
+.seccion-encabezado {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color:      var(--color-blanco);
+  padding:    2.5rem 1rem 2rem;
+  text-align: center;
+}
+
+.seccion-encabezado h1 {
+  font-weight: 700;
+  font-size:   clamp(1.5rem, 4vw, 2.2rem);
+  margin-bottom: 0.5rem;
+}
+
+.seccion-encabezado p {
+  opacity: 0.9;
+}
+
+/* ── Tarjetas de navegación (index) ──────────────────────── */
+.tarjeta-nav {
+  background:    var(--color-blanco);
+  border:        none;
+  border-radius: var(--radio-borde);
+  box-shadow:    var(--sombra-suave);
+  transition:    var(--transicion);
+  text-decoration: none;
+  color:         var(--color-texto);
+  display:       flex;
+  flex-direction: column;
+  align-items:   center;
+  justify-content: center;
+  padding:       2.5rem 1.5rem;
+  height:        100%;
+  cursor:        pointer;
+}
+
+.tarjeta-nav:hover {
+  transform:  translateY(-6px);
+  box-shadow: var(--sombra-media);
+  color:      var(--color-texto);
+}
+
+.tarjeta-nav .icono-tarjeta {
+  width:         70px;
+  height:        70px;
+  border-radius: 50%;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  font-size:     1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.tarjeta-nav h5 {
+  font-weight: 700;
+  font-size:   1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.tarjeta-nav p {
+  font-size:  0.9rem;
+  color:      var(--color-gris);
+  text-align: center;
+  margin:     0;
+}
+
+/* ── Tarjeta principal de contenido ──────────────────────── */
+.tarjeta-contenido {
+  background:    var(--color-blanco);
+  border:        none;
+  border-radius: var(--radio-borde);
+  box-shadow:    var(--sombra-suave);
+  padding:       2rem;
+}
+
+/* ── Formulario ──────────────────────────────────────────── */
+.form-label {
+  font-weight:   600;
+  color:         var(--color-texto);
+  margin-bottom: 0.4rem;
+}
+
+.form-control {
+  border-radius:    8px;
+  border:           1.5px solid var(--color-borde);
+  padding:          0.65rem 0.9rem;
+  font-size:        0.97rem;
+  transition:       var(--transicion);
+  background-color: var(--color-blanco);
+  color:            var(--color-texto);
+}
+
+.form-control:focus {
+  border-color: var(--color-primario);
+  box-shadow:   0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+.form-control.is-invalid {
+  border-color: var(--color-peligro);
+}
+
+.invalid-feedback {
+  font-size: 0.84rem;
+}
+
+/* ── Botones ─────────────────────────────────────────────── */
+.btn-primario {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color:         var(--color-blanco);
+  border:        none;
+  border-radius: 10px;
+  padding:       0.7rem 2rem;
+  font-weight:   600;
+  font-size:     1rem;
+  transition:    var(--transicion);
+  box-shadow:    var(--sombra-suave);
+}
+
+.btn-primario:hover {
+  opacity:    0.92;
+  transform:  translateY(-2px);
+  box-shadow: var(--sombra-media);
+  color:      var(--color-blanco);
+}
+
+.btn-primario:disabled {
+  opacity: 0.65;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-volver {
+  border:        2px solid rgba(255,255,255,0.7);
+  color:         var(--color-blanco);
+  border-radius: 8px;
+  padding:       0.4rem 1.1rem;
+  font-weight:   500;
+  transition:    var(--transicion);
+  background:    transparent;
+}
+
+.btn-volver:hover {
+  background: rgba(255,255,255,0.15);
+  color:      var(--color-blanco);
+  border-color: var(--color-blanco);
+}
+
+/* ── Alertas ─────────────────────────────────────────────── */
+.alerta-resultado {
+  border-radius: 10px;
+  border:        none;
+  padding:       1rem 1.25rem;
+  font-weight:   500;
+  display:       none;
+}
+
+/* ── Tabla de alumnos ────────────────────────────────────── */
+.tabla-contenedor {
+  border-radius: var(--radio-borde);
+  overflow:      hidden;
+  box-shadow:    var(--sombra-suave);
+}
+
+.table {
+  margin: 0;
+}
+
+.table thead th {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color:      var(--color-blanco);
+  font-weight: 600;
+  font-size:  0.92rem;
+  border:     none;
+  padding:    1rem 1.2rem;
+}
+
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background-color: var(--color-fila-hover);
+}
+
+.table tbody td {
+  padding:        0.85rem 1.2rem;
+  border-color:   var(--color-tabla-borde);
+  vertical-align: middle;
+  background-color: var(--color-blanco);
+  color:            var(--color-texto);
+}
+
+.badge-id {
+  background-color: rgba(108, 143, 255, 0.15);
+  color:            var(--color-primario);
+  font-weight:      700;
+  border-radius:    6px;
+  padding:          0.25rem 0.6rem;
+  font-size:        0.85rem;
+}
+
+/* ── Estado de carga y vacío ─────────────────────────────── */
+.estado-cargando,
+.estado-vacio,
+.estado-error {
+  padding:    3rem;
+  text-align: center;
+}
+
+.estado-cargando .spinner-border {
+  color: var(--color-primario);
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.estado-vacio i,
+.estado-error i {
+  font-size:     3rem;
+  margin-bottom: 1rem;
+  display:       block;
+}
+
+.estado-vacio i   { color: var(--color-acento); }
+.estado-error i   { color: var(--color-peligro); }
+
+/* ── Estadísticas (index) ────────────────────────────────── */
+.tarjeta-stat {
+  background:    var(--color-blanco);
+  border-radius: var(--radio-borde);
+  box-shadow:    var(--sombra-suave);
+  padding:       1.5rem;
+  text-align:    center;
+}
+
+.tarjeta-stat .numero {
+  font-size:   2.2rem;
+  font-weight: 800;
+  color:       var(--color-primario);
+  line-height: 1;
+}
+
+.tarjeta-stat .etiqueta {
+  font-size:  0.88rem;
+  color:      var(--color-gris);
+  margin-top: 0.3rem;
+}
+
+/* ── Badge DNI ───────────────────────────────────────────── */
+.badge-dni {
+  background-color: rgba(76, 201, 240, 0.12);
+  color:            #0d8fa8;
+  font-weight:      700;
+  border-radius:    6px;
+  padding:          0.25rem 0.6rem;
+  font-size:        0.85rem;
+  font-family:      'Courier New', monospace;
+  letter-spacing:   0.05em;
+}
+
+/* ── Botones de acción en tabla ──────────────────────────── */
+.acciones-fila {
+  display:     flex;
+  gap:         0.4rem;
+  align-items: center;
+}
+
+.btn-accion {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  width:           32px;
+  height:          32px;
+  border-radius:   8px;
+  border:          none;
+  cursor:          pointer;
+  font-size:       0.85rem;
+  transition:      var(--transicion);
+  text-decoration: none;
+}
+
+.btn-accion-editar {
+  background-color: rgba(67, 97, 238, 0.1);
+  color:            var(--color-primario);
+}
+
+.btn-accion-editar:hover {
+  background-color: var(--color-primario);
+  color:            #fff;
+  transform:        scale(1.1);
+}
+
+.btn-accion-eliminar {
+  background-color: rgba(230, 57, 70, 0.1);
+  color:            var(--color-peligro);
+}
+
+.btn-accion-eliminar:hover {
+  background-color: var(--color-peligro);
+  color:            #fff;
+  transform:        scale(1.1);
+}
+
+/* ── Toggle de tema ──────────────────────────────────────── */
+.btn-tema {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  width:           38px;
+  height:          38px;
+  border-radius:   50%;
+  border:          2px solid rgba(255, 255, 255, 0.5);
+  background:      transparent;
+  color:           #fff;
+  font-size:       1.1rem;
+  cursor:          pointer;
+  transition:      background 0.25s ease, border-color 0.25s ease, transform 0.4s ease;
+  flex-shrink:     0;
+}
+
+.btn-tema:hover {
+  background:    rgba(255, 255, 255, 0.18);
+  border-color:  #fff;
+  transform:     rotate(20deg);
+}
+
+.btn-tema .icono-tema {
+  transition: transform 0.5s ease;
+  display:    block;
+}
+
+[data-theme="dark"] .btn-tema .icono-tema {
+  transform: rotate(360deg);
+}
+
+/* ── Pie de página ───────────────────────────────────────── */
+footer {
+  background:  var(--color-secundario);
+  color:       rgba(255, 255, 255, 0.8);
+  text-align:  center;
+  padding:     1.2rem;
+  font-size:   0.88rem;
+  margin-top:  auto;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .seccion-hero {
+    padding: 2.5rem 1rem 2rem;
+  }
+
+  .tarjeta-contenido {
+    padding: 1.25rem;
+  }
+
+  .tabla-contenedor {
+    font-size: 0.88rem;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 0.7rem 0.75rem;
+  }
+}
